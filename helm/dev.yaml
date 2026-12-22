@@ -43,7 +43,7 @@ configMaps:
   - name: catalogue
     data:
       PORT: "8002"
-      MYSQL_HOST: mysql
-      MYSQL_USER: catalogue
-      MYSQL_PASSWORD: RoboShop@1
+      MYSQL_HOST: rb-def.cmscnppwjzuf.us-east-1.rds.amazonaws.com
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: RoboShop12345
       MYSQL_DATABASE: catalogue
