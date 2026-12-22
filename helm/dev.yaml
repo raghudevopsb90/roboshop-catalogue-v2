@@ -13,7 +13,7 @@ ports:
     containerPort: 8002
 initContainers:
   - name: wait-for-mysql
-    image: busybox:1.36
+    image: 633788536644.dkr.ecr.us-east-1.amazonaws.com/busybox:1.36
     command: ["sh", "-c", "until nc -z mysql 3306; do echo waiting for mysql; sleep 2; done"]
 readinessProbe:
   httpGet:
