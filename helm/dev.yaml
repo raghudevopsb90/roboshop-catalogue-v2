@@ -13,7 +13,7 @@ ports:
     containerPort: 8002
 initContainers:
   - name: load-catalogue-db
-    image: public.ecr.aws/docker/library/mysql:8.0
+    image: 633788536644.dkr.ecr.us-east-1.amazonaws.com/common:mysql-8.0
     envFrom:
       - configMapRef:
           name: catalogue
