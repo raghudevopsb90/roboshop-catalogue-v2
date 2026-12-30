@@ -4,50 +4,11 @@ on:
   workflow_dispatch:
 
 env:
-  AWS_REGION: us-east-1
-  ECR_REGISTRY: 633788536644.dkr.ecr.us-east-1.amazonaws.com
   COMPONENT: catalogue
 
 jobs:
-  build-image:
-    name: Build docker image
-    runs-on: roboshop
-    outputs:
-      image-tag: ${{ steps.meta.outputs.tag }}
-    steps:
-      - uses: actions/checkout@v5
-
-      - id: meta
-        run: echo "tag=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
-
-      - name: Build image
-        run: docker build -t ${{ env.COMPONENT }}:${{ steps.meta.outputs.tag }} .
-
-  push-image:
-    name: Push docker image to ECR
-    needs: build-image
-    runs-on: roboshop
-    outputs:
-      image-tag: ${{ needs.build-image.outputs.image-tag }}
-    steps:
-      - name: Log in to ECR
-        run: |
-          aws ecr get-login-password --region "${AWS_REGION}" \
-            | docker login --username AWS --password-stdin "${ECR_REGISTRY}"
-
-      - name: Push image
-        run: |
-          TAG="${{ needs.build-image.outputs.image-tag }}"
-          SRC="${{ env.COMPONENT }}:${TAG}"
-          DEST="${{ env.ECR_REGISTRY }}/${{ env.COMPONENT }}"
-          docker tag "$SRC" "${DEST}:${TAG}"
-          docker tag "$SRC" "${DEST}:latest"
-          docker push "${DEST}:${TAG}"
-          docker push "${DEST}:latest"
-
   deploy-dev:
     name: Deploy to dev
-    needs: push-image
     runs-on: roboshop
     steps:
       - uses: actions/checkout@v5
@@ -66,4 +27,4 @@ jobs:
             --namespace roboshop \
             --create-namespace \
             -f helm/dev.yaml \
-            --set image.tag=${{ needs.push-image.outputs.image-tag }}
+            --set image.tag=${GITHUB_SHA}
