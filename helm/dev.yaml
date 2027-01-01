@@ -65,6 +65,8 @@ service:
     - name: http
       port: 8002
       targetPort: http
+serviceMonitor:
+  enabled: true
 configMaps:
   - name: catalogue
     data:
