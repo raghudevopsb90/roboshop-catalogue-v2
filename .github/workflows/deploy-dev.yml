@@ -28,6 +28,3 @@ jobs:
             --create-namespace \
             -f helm/dev.yaml \
             --set image.tag=${GITHUB_SHA}
-
-      - name: Apply catalogue ServiceMonitor
-        run: kubectl apply -f k8s/servicemonitor.yaml
