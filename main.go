@@ -57,13 +57,12 @@ func connectDB() {
 	log.Fatal("Failed to connect to MySQL:", err)
 }
 
-func main() {
-	connectDB()
-	defer db.Close()
-
+func newRouter() *gin.Engine {
 	r := gin.Default()
 	r.Use(cors.Default())
+	r.Use(prometheusMiddleware())
 
+	r.GET("/metrics", metricsHandler())
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "OK", "service": "catalogue"})
 	})
@@ -72,6 +71,15 @@ func main() {
 	r.GET("/products/search", searchProducts)
 	r.GET("/products/:id", getProductByID)
 	r.GET("/categories", getCategories)
+
+	return r
+}
+
+func main() {
+	connectDB()
+	defer db.Close()
+
+	r := newRouter()
 
 	port := getEnv("PORT", "8002")
 	log.Printf("Catalogue service listening on port %s", port)
