@@ -24,4 +24,5 @@ helm-install:
 	helm repo add roboshop s3://rdb90-helm/ --force-update
 	helm repo update
 	helm upgrade -i $(component) roboshop/roboshop -f helm/$(env).yaml
+	kubectl apply -f k8s/servicemonitor.yaml
 
